@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post an Ad | PLACERAMBO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="/">🍃 PLACERAMBO</a>
+      <a href="/" class="tab">Home</a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1>Post Your Free Ad</h1>
+    <p>No account needed. Your ad will be live instantly.</p>
+
+    <form id="postForm" class="card pad" enctype="multipart/form-data">
+      <div class="field"><label>Category*</label><select id="category" name="category" required><option value="cars">Cars & Vehicles</option><option value="realestate">Real Estate</option><option value="furniture">Furniture & Home</option><option value="books">Books & Education</option><option value="jobs">Job Offers</option><option value="electronics">Electronics</option><option value="fashion">Clothing & Fashion</option><option value="other">Services & Other</option></select></div>
+      <div id="extraFields"></div>
+
+      <div class="field"><label>Title* <small id="titleCounter">0/80</small></label><input id="title" name="title" maxlength="80" required></div>
+      <div class="field"><label>Description* <small id="descriptionCounter">0/500</small></label><textarea id="description" name="description" maxlength="500" required></textarea></div>
+
+      <div class="two-col">
+        <div class="field"><label>Price (DJF)</label><input type="number" name="price"></div>
+        <div class="field"><label>Condition</label><select name="condition"><option>New</option><option>Used — Like New</option><option>Used — Good</option><option>Used — Fair</option><option>N/A</option></select></div>
+      </div>
+
+      <div class="field"><label>Location*</label><select name="location" required><option>Djibouti City</option><option>Ali Sabieh</option><option>Dikhil</option><option>Tadjourah</option><option>Obock</option><option>Arta</option><option>Other</option></select></div>
+
+      <div class="field">
+        <label>Photos* (max 5)</label>
+        <div class="upload-zone">
+          <input id="photos" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple required>
+          <p>Upload JPG/PNG/WEBP (max 5MB each). Images are compressed before upload.</p>
+          <progress id="progressBar" value="0" max="100" style="width:100%"></progress>
+          <div id="preview" class="preview"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field"><label>Your phone number*</label><input type="tel" name="phone" placeholder="+253 XX XX XX XX" required></div>
+        <div class="field"><label>WhatsApp number</label><input type="tel" name="whatsapp" placeholder="Leave blank if same as above"></div>
+      </div>
+
+      <div class="field"><label><input type="checkbox" name="confirmGenuine" value="yes" required> I confirm this ad is genuine and does not contain illegal items.</label></div>
+
+      <button class="btn" style="width:100%">Publish My Ad →</button>
+    </form>
+
+    <p id="result"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+  <script src="/js/post.js"></script>
+</body>
+</html>

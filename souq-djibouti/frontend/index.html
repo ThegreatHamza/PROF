@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLACERAMBO | Buy & Sell in Djibouti</title>
+  <meta name="description" content="PLACERAMBO is a free classifieds marketplace in Djibouti. Post ads instantly with no account.">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="/">🍃 PLACERAMBO</a>
+      <nav class="links">
+        <a href="/">Home</a><a href="/category/cars">Cars</a><a href="/category/realestate">Real Estate</a><a href="/category/furniture">Furniture</a><a href="/category/books">Books</a><a href="/category/jobs">Jobs</a><a href="/category/electronics">Electronics</a><a href="/category/other">Other</a>
+      </nav>
+      <div><button id="langToggle" class="tab">FR | عربي</button> <a href="/post" class="btn">+ Post Free Ad</a></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1 data-i18n="buySell">Buy & Sell Anything in Djibouti</h1>
+      <p data-i18n="free">Free classifieds. No account needed. Post in 60 seconds.</p>
+      <form class="searchbar" action="/search" method="get">
+        <select name="category"><option value="">All categories</option><option value="cars">Cars</option><option value="realestate">Real Estate</option><option value="furniture">Furniture</option><option value="books">Books</option><option value="jobs">Jobs</option><option value="electronics">Electronics</option><option value="fashion">Fashion</option><option value="other">Other</option></select>
+        <input name="q" placeholder="Search listings...">
+        <button class="btn">Search</button>
+      </form>
+      <div style="margin-top:1rem;">1,200+ Listings | 8 Categories | 100% Free</div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container"><h2>Categories</h2><div id="categories" class="grid categories"></div></div></section>
+
+  <section class="section">
+    <div class="container">
+      <h2 data-i18n="latest">Latest Listings</h2>
+      <div class="tabs"><button class="tab" data-cat="all">All</button><button class="tab" data-cat="cars">Cars</button><button class="tab" data-cat="realestate">Real Estate</button><button class="tab" data-cat="furniture">Furniture</button><button class="tab" data-cat="jobs">Jobs</button></div>
+      <div id="listings" class="grid listings"></div>
+    </div>
+  </section>
+
+  <section class="section"><div class="container"><h2>How it works</h2><div class="grid categories"><div class="card pad">📷 Take a photo of your item</div><div class="card pad">✍️ Write a short description + phone number</div><div class="card pad">📱 Buyers call or WhatsApp directly</div></div></div></section>
+
+  <footer class="footer">
+    <div class="container">
+      <strong>PLACERAMBO</strong>
+      <p>The bridge between buyers and sellers in Djibouti.</p>
+      <p><a href="#">About</a> · <a href="#">Contact</a> · <a href="#">Report Abuse</a> · <a href="#">Privacy</a></p>
+      <small>Copyright © 2025 PLACERAMBO</small>
+    </div>
+  </footer>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search | PLACERAMBO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="/">🍃 PLACERAMBO</a>
+      <a href="/post" class="btn">+ Post Free Ad</a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <form id="searchForm" class="searchbar">
+      <select id="searchCategory" name="category">
+        <option value="">All categories</option>
+        <option value="cars">Cars</option>
+        <option value="realestate">Real Estate</option>
+        <option value="furniture">Furniture</option>
+        <option value="books">Books</option>
+        <option value="jobs">Jobs</option>
+        <option value="electronics">Electronics</option>
+        <option value="fashion">Fashion</option>
+        <option value="other">Other</option>
+      </select>
+      <input id="query" name="q" placeholder="Search listings">
+      <button class="btn">Search</button>
+    </form>
+
+    <p id="count"></p>
+    <div id="results" class="grid listings"></div>
+  </main>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/search.js"></script>
+</body>
+</html>

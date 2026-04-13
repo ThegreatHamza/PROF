@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listing | PLACERAMBO</title>
+  <meta name="description" content="Listing details">
+  <meta property="og:title" content="">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="/">🍃 PLACERAMBO</a>
+      <a href="/post" class="btn">+ Post Free Ad</a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <small><a href="/">Home</a> > <span id="crumbCategory">Category</span> > <span id="crumbTitle">Listing</span></small>
+
+    <div id="expired" class="card pad" style="display:none;background:#fff3cd;margin:1rem 0;">
+      This listing has expired. <button id="repostBtn" class="tab">Repost as new</button>
+    </div>
+
+    <div class="two-col">
+      <section>
+        <img id="mainImage" class="listing-img" src="" alt="Listing image">
+        <div id="thumbs" class="preview"></div>
+
+        <h3>About this listing</h3>
+        <p id="desc"></p>
+        <p class="meta" id="meta"></p>
+        <a id="reportLink" href="#" class="meta">Report this ad</a>
+      </section>
+
+      <aside class="card pad">
+        <h1 id="title"></h1>
+        <div id="price" style="font-size:1.6rem;color:#1A7A3C;font-weight:700"></div>
+        <div class="meta"><span id="location"></span> · <span id="date"></span></div>
+        <hr>
+        <a id="callBtn" class="btn" style="display:block;text-align:center;margin-bottom:.5rem">📞 Call Now</a>
+        <a id="waBtn" class="btn" style="display:block;text-align:center;background:#25D366">💬 WhatsApp</a>
+        <button id="shareBtn" class="tab" style="margin-top:.7rem">Share</button>
+        <p id="views" class="meta"></p>
+      </aside>
+    </div>
+
+    <h3>Similar listings</h3>
+    <div id="similar" class="grid listings"></div>
+  </main>
+
+  <div id="reportModal" class="modal">
+    <div class="card pad">
+      <h3>Report this ad</h3>
+      <form id="reportForm">
+        <label for="reportReason">Reason</label>
+        <select id="reportReason" required>
+          <option>Scam</option>
+          <option>Fake item</option>
+          <option>Inappropriate content</option>
+          <option>Wrong category</option>
+          <option>Other</option>
+        </select>
+        <div style="display:flex;gap:.5rem;margin-top:.8rem;justify-content:flex-end;">
+          <button type="button" class="tab" id="closeReportModal">Cancel</button>
+          <button class="btn" type="submit">Submit report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/listing.js"></script>
+</body>
+</html>
