@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category | PLACERAMBO</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="/">🍃 PLACERAMBO</a>
+      <a href="/post" class="btn">+ Post Free Ad</a>
+    </div>
+  </header>
+
+  <main class="container section">
+    <p><a href="/">Home</a> > <span id="catName">Category</span></p>
+    <h1 id="catTitle"></h1>
+    <p id="catDesc">Browse listings in this category.</p>
+
+    <form id="filterForm" class="card pad" style="margin-bottom:1rem;">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+        <div><label>Sort</label><select name="sort"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="priceAsc">Price Low→High</option><option value="priceDesc">Price High→Low</option></select></div>
+        <div><label>Min price</label><input type="number" name="minPrice"></div>
+        <div><label>Max price</label><input type="number" name="maxPrice"></div>
+        <div><label>Location</label><select name="location"><option value="">All</option><option>Djibouti City</option><option>Ali Sabieh</option><option>Dikhil</option><option>Tadjourah</option><option>Obock</option><option>Arta</option><option>Other</option></select></div>
+        <div style="align-self:end;"><button class="btn" style="width:100%;">Apply</button></div>
+      </div>
+    </form>
+
+    <div id="results" class="grid listings"></div>
+    <div style="margin-top:1rem;display:flex;gap:.5rem;align-items:center;">
+      <button id="prev" class="tab">Previous</button>
+      <span id="pageLabel">1/1</span>
+      <button id="next" class="tab">Next</button>
+    </div>
+  </main>
+
+  <script src="/js/main.js"></script>
+  <script>
+    const slug = window.location.pathname.split('/').pop();
+    let page = 1;
+    let totalPages = 1;
+
+    document.getElementById('catName').textContent = slug;
+    document.getElementById('catTitle').textContent = slug.replace(/(^.|-.)/g, (m) => m.toUpperCase());
+
+    async function fetchCategory() {
+      const params = new URLSearchParams(new FormData(document.getElementById('filterForm')));
+      params.set('page', page);
+      params.set('limit', 20);
+      const wrap = document.getElementById('results');
+      wrap.innerHTML = window.App.skeletonCards(8);
+
+      const res = await fetch(`/api/listings/category/${slug}?${params.toString()}`);
+      const data = await res.json();
+      totalPages = data.totalPages || 1;
+      document.getElementById('pageLabel').textContent = `${data.page}/${totalPages}`;
+      wrap.innerHTML = data.items.length ? data.items.map((item) => window.App.renderListingCard(item)).join('') : '<p>No listings found.</p>';
+    }
+
+    document.getElementById('filterForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      page = 1;
+      fetchCategory();
+    });
+
+    document.getElementById('prev').addEventListener('click', () => {
+      if (page <= 1) return;
+      page -= 1;
+      fetchCategory();
+    });
+    document.getElementById('next').addEventListener('click', () => {
+      if (page >= totalPages) return;
+      page += 1;
+      fetchCategory();
+    });
+
+    fetchCategory();
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Admin Dashboard</title><link rel="stylesheet" href="/css/styles.css"></head><body>
+<header class="header"><div class="container nav"><a class="logo" href="/">🍃 PLACERAMBO Admin</a></div></header>
+<main class="container section"><h1>Admin Dashboard</h1><div class="card pad"><label>Password</label><input id="pwd" type="password"><button id="load" class="btn">Load Dashboard</button></div>
+<div id="stats" class="grid categories" style="margin-top:1rem"></div><h3>Listings</h3><div id="listings"></div><h3>Reports queue</h3><div id="reports"></div></main>
+<script>
+async function authFetch(path, opts={}){const pwd=document.getElementById('pwd').value;const headers={...(opts.headers||{}),'x-admin-password':pwd};return fetch('/api/admin'+path,{...opts,headers});}
+load.onclick=async()=>{const s=await (await authFetch('/stats')).json();stats.innerHTML=`<div class='card pad'>Total: ${s.totalListings}</div><div class='card pad'>Today: ${s.listingsToday}</div><div class='card pad'>Top category: ${s.mostPopularCategory||'-'}</div>`;
+const l=await (await authFetch('/listings')).json();listings.innerHTML=l.items.map(i=>`<div class='card pad' style='margin:.4rem 0'><b>${i.title}</b> <span class='badge'>${i.status}</span><div><button onclick="toggle('${i._id}')" class='tab'>Hide/Show</button><button onclick="del('${i._id}')" class='tab'>Delete</button></div></div>`).join('');
+const r=await (await authFetch('/reports')).json();reports.innerHTML=r.items.map(x=>`<div class='card pad' style='margin:.4rem 0'>${x.reason} - ${x.listingId?.title||'Deleted listing'}</div>`).join('');};
+async function toggle(id){await authFetch('/listings/'+id+'/toggle',{method:'PATCH'});load.onclick();}
+async function del(id){await authFetch('/listings/'+id,{method:'DELETE'});load.onclick();}
+</script></body></html>
